@@ -7,16 +7,25 @@ namespace Rector\DowngradePhp81\NodeFactory;
 use PhpParser\Node\Arg;
 use PhpParser\Node\ArrayItem;
 use PhpParser\Node\Expr\Array_;
+use PhpParser\Node\Expr\Assign;
+use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\Ternary;
+use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\MutatingScope;
 use PHPStan\Type\IterableType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
+use Rector\DowngradePhp\Naming\VariableNaming;
 
 final readonly class ArrayMergeFromArraySpreadFactory
 {
+    public function __construct(
+        private VariableNaming $variableNaming
+    ) {
+    }
+
     public function createFromArray(Array_ $array, MutatingScope $mutatingScope): FuncCall
     {
         $newArrayItems = $this->dissolveArrayItems($array);
@@ -108,6 +117,17 @@ final readonly class ArrayMergeFromArraySpreadFactory
         }
 
         // Print a ternary, handling either an array or an iterator
+        if ($arrayItem->value instanceof CallLike) {
+            // assign the call result first, so the call runs only once
+            $variable = new Variable($this->variableNaming->createCountedValueName('items', $mutatingScope));
+            $isArrayFuncCall = new FuncCall(new Name('is_array'), [
+                new Arg(new Assign($variable, $arrayItem->value)),
+            ]);
+            $iteratorToArrayFuncCall = new FuncCall(new Name('iterator_to_array'), [new Arg($variable)]);
+
+            return new Arg(new Ternary($isArrayFuncCall, $variable, $iteratorToArrayFuncCall));
+        }
+
         $inArrayFuncCall = new FuncCall(new Name('is_array'), [new Arg($arrayItem->value)]);
         return new Arg(new Ternary($inArrayFuncCall, $arrayItem->value, $iteratorToArrayFuncCall));
     }
