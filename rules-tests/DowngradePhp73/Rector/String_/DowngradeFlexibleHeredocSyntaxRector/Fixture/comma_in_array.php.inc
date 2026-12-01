@@ -30,10 +30,10 @@ class CommaInArray
     {
         $variable = [
                 <<<EOT
-<?php
-/** @readonly */
-class C {
-}
+    <?php
+    /** @readonly */
+    class C {
+    }
 
 EOT
 ,
