@@ -20,10 +20,11 @@ final class NoIssetOnExpr
 {
     public function run($backedEnumClassName, $backedEnumValue)
     {
-        if ($backedEnumClassName::tryFrom($backedEnumValue) === null) {
+        $result = $backedEnumClassName::tryFrom($backedEnumValue);
+        if ($result === null) {
             throw new \Symfony\Component\DependencyInjection\Exception\RuntimeException(sprintf('Enum value "%s" is not backed by "%s".', $backedEnumValue, $backedEnumClassName));
         }
-        return $backedEnumClassName::tryFrom($backedEnumValue);
+        return $result;
     }
 }
 
