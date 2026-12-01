@@ -77,10 +77,10 @@ class Fixture
 class Sample1 {}
 
 #[
-Foo,
-Bar(3),
-Qux(new Bar(5)),
-Corge(a: 'test'),
+    Foo,
+    Bar(3),
+    Qux(new Bar(5)),
+    Corge(a: 'test'),
 ]
 class Sample2 {}
 
