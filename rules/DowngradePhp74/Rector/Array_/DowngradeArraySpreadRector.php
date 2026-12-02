@@ -21,6 +21,7 @@ use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Type\Type;
 use Rector\DowngradePhp81\NodeAnalyzer\ArraySpreadAnalyzer;
 use Rector\DowngradePhp81\NodeFactory\ArrayMergeFromArraySpreadFactory;
+use Rector\NodeTypeResolver\Node\AttributeKey;
 use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\PHPStan\ScopeFetcher;
 use Rector\Rector\AbstractRector;
@@ -112,10 +113,28 @@ CODE_SAMPLE
             return null;
         }
 
+        // array_merge() is not allowed in a constant expression
+        if ($this->isInConstantExpr($node)) {
+            return null;
+        }
+
         /** @var MutatingScope $scope */
         $scope = ScopeFetcher::fetch($node);
 
         return $this->arrayMergeFromArraySpreadFactory->createFromArray($node, $scope);
+    }
+
+    private function isInConstantExpr(Array_ $array): bool
+    {
+        if ($array->getAttribute(AttributeKey::IS_CLASS_CONST_VALUE) === true) {
+            return true;
+        }
+
+        if ($array->getAttribute(AttributeKey::IS_DEFAULT_PROPERTY_VALUE) === true) {
+            return true;
+        }
+
+        return $array->getAttribute(AttributeKey::IS_PARAM_DEFAULT) === true;
     }
 
     private function refactorUnderClassLike(ClassLike $classLike): ?ClassLike

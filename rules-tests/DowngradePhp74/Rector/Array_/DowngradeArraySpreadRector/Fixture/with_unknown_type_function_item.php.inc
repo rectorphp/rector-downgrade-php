@@ -30,7 +30,7 @@ class WithUnknownTypeFunctionItem
 
     public function run()
     {
-        $fruits = array_merge(['banana', 'orange'], is_array($this->getArrayOrTraversable()) ? $this->getArrayOrTraversable() : iterator_to_array($this->getArrayOrTraversable()), ['watermelon']);
+        $fruits = array_merge(['banana', 'orange'], is_array($items = $this->getArrayOrTraversable()) ? $items : iterator_to_array($items), ['watermelon']);
     }
 }
 
