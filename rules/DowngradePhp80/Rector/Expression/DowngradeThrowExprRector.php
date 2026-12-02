@@ -17,6 +17,7 @@ use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\ConstFetch;
 use PhpParser\Node\Expr\Isset_;
 use PhpParser\Node\Expr\PropertyFetch;
+use PhpParser\Node\Expr\StaticPropertyFetch;
 use PhpParser\Node\Expr\Ternary;
 use PhpParser\Node\Expr\Throw_;
 use PhpParser\Node\Expr\Variable;
@@ -292,8 +293,18 @@ CODE_SAMPLE
                 return null;
             }
 
-            $if = $this->createIf($coalesce, $coalesce->right);
-            return [$if, new Return_($coalesce->left)];
+            if ($coalesce->left instanceof Variable || $coalesce->left instanceof ArrayDimFetch || $coalesce->left instanceof PropertyFetch || $coalesce->left instanceof StaticPropertyFetch) {
+                $if = $this->createIf($coalesce, $coalesce->right);
+                return [$if, new Return_($coalesce->left)];
+            }
+
+            // evaluate the left side only once, as it can have side effects
+            $variable = $this->namedVariableFactory->createVariable('result', $return);
+            $if = new If_(new Identical($variable, $this->nodeFactory->createNull()), [
+                'stmts' => [new Expression($coalesce->right)],
+            ]);
+
+            return [new Expression(new Assign($variable, $coalesce->left)), $if, new Return_($variable)];
         }
 
         if ($return->expr instanceof Throw_) {
