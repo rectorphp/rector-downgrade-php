@@ -8,17 +8,14 @@ use PhpParser\Node;
 use PhpParser\Node\ClosureUse;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\ArrowFunction;
-use PhpParser\Node\Expr\Assign;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\Throw_;
 use PhpParser\Node\Expr\Variable;
-use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\Node\Stmt\Return_;
 use PHPStan\Analyser\Scope;
 use Rector\NodeTypeResolver\Node\AttributeKey;
 use Rector\Php72\NodeFactory\AnonymousFunctionFactory;
-use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -31,8 +28,7 @@ use Rector\RuleDoc\RuleDefinition;
 final class ArrowFunctionToAnonymousFunctionRector extends AbstractRector
 {
     public function __construct(
-        private readonly AnonymousFunctionFactory $anonymousFunctionFactory,
-        private readonly BetterNodeFinder $betterNodeFinder
+        private readonly AnonymousFunctionFactory $anonymousFunctionFactory
     ) {
     }
 
@@ -94,30 +90,6 @@ CODE_SAMPLE
             $node->returnType,
             $node->static
         );
-
-        if ($node->expr instanceof Assign && $node->expr->expr instanceof Variable) {
-            $isFound = (bool) $this->betterNodeFinder->findFirst(
-                $anonymousFunctionFactory->uses,
-                fn (Node $subNode): bool => $subNode instanceof Variable && $this->nodeComparator->areNodesEqual(
-                    $subNode,
-                    $node->expr->expr
-                )
-            );
-
-            if (! $isFound) {
-                $isAlsoParam = in_array(
-                    $node->expr->expr->name,
-                    array_map(
-                        static fn (Param $param) => $param->var instanceof Variable ? $param->var->name : null,
-                        $node->params
-                    )
-                );
-
-                if (! $isAlsoParam) {
-                    $anonymousFunctionFactory->uses[] = new ClosureUse($node->expr->expr);
-                }
-            }
-        }
 
         // downgrade "return throw"
         $this->traverseNodesWithCallable($anonymousFunctionFactory, static function (Node $node): ?Expression {
