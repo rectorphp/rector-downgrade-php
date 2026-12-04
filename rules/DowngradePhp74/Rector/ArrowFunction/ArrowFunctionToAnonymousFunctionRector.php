@@ -96,17 +96,19 @@ CODE_SAMPLE
         );
 
         if ($node->expr instanceof Assign && $node->expr->expr instanceof Variable) {
+            $assignedVariable = $node->expr->expr;
+
             $isFound = (bool) $this->betterNodeFinder->findFirst(
                 $anonymousFunctionFactory->uses,
                 fn (Node $subNode): bool => $subNode instanceof Variable && $this->nodeComparator->areNodesEqual(
                     $subNode,
-                    $node->expr->expr
+                    $assignedVariable
                 )
             );
 
             if (! $isFound) {
                 $isAlsoParam = in_array(
-                    $node->expr->expr->name,
+                    $assignedVariable->name,
                     array_map(
                         static fn (Param $param) => $param->var instanceof Variable ? $param->var->name : null,
                         $node->params
@@ -114,7 +116,7 @@ CODE_SAMPLE
                 );
 
                 if (! $isAlsoParam) {
-                    $anonymousFunctionFactory->uses[] = new ClosureUse($node->expr->expr);
+                    $anonymousFunctionFactory->uses[] = new ClosureUse($assignedVariable);
                 }
             }
         }
