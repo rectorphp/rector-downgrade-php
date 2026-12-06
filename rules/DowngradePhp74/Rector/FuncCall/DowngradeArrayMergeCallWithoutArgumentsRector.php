@@ -77,6 +77,10 @@ CODE_SAMPLE
             return false;
         }
 
+        if ($funcCall->isFirstClassCallable()) {
+            return false;
+        }
+
         // If param is provided, do nothing
         return $funcCall->args === [];
     }
