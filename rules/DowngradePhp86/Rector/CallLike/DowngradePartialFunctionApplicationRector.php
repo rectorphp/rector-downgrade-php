@@ -6,7 +6,6 @@ namespace Rector\DowngradePhp86\Rector\CallLike;
 
 use PhpParser\Node;
 use PhpParser\Node\Arg;
-use PhpParser\Node\ArgPlaceholder;
 use PhpParser\Node\Expr\ArrowFunction;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
@@ -66,7 +65,11 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
-        if (! $this->hasArgPlaceholder($node)) {
+        if (! $node->isPartialFunctionApplication()) {
+            return null;
+        }
+
+        if ($node->isFirstClassCallable()) {
             return null;
         }
 
@@ -135,11 +138,6 @@ CODE_SAMPLE
             'params' => $params,
             'expr' => $node,
         ]);
-    }
-
-    private function hasArgPlaceholder(FuncCall|MethodCall|StaticCall $call): bool
-    {
-        return array_any($call->getRawArgs(), static fn (Arg|VariadicPlaceholder|ArgPlaceholder $rawArg): bool => $rawArg instanceof ArgPlaceholder);
     }
 
     /**
