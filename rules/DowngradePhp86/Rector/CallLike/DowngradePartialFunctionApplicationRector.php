@@ -69,6 +69,7 @@ CODE_SAMPLE
             return null;
         }
 
+        // downgraded on php 8.1 DowngradeFirstClassCallableSyntaxRector
         if ($node->isFirstClassCallable()) {
             return null;
         }
