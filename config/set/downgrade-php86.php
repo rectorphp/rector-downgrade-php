@@ -9,5 +9,5 @@ use Rector\ValueObject\PhpVersion;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->phpVersion(PhpVersion::PHP_85);
-    $rectorConfig->rules([DowngradeClampRector::class, DowngradePartialFunctionApplicationRector::class]);
+    $rectorConfig->rules([DowngradePartialFunctionApplicationRector::class, DowngradeClampRector::class]);
 };
