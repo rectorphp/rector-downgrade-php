@@ -110,12 +110,13 @@ CODE_SAMPLE
         }
 
         $scope = ScopeFetcher::fetch($node);
-        $variable = new Variable($this->variableNaming->createCountedValueName('jsonValidate', $scope));
+        $variableName = $this->variableNaming->createCountedValueName('jsonValidate', $scope);
 
         $function = $this->createClosure();
-        $expression = new Expression(new Assign($variable, $function));
+        $expression = new Expression(new Assign(new Variable($variableName), $function));
 
-        $expr->name = $variable;
+        // use a new node, as the assigned variable gets attributes of an assign
+        $expr->name = new Variable($variableName);
 
         return [$expression, $node];
     }
