@@ -131,6 +131,10 @@ CODE_SAMPLE
                 return null;
             }
 
+            if ($scope->hasVariableType($variableName)->yes()) {
+                return null;
+            }
+
             // already used
             foreach ($anonymousFunctionFactory->uses as $closureUse) {
                 if ($this->isName($closureUse->var, $variableName)) {
@@ -138,9 +142,7 @@ CODE_SAMPLE
                 }
             }
 
-            if (! $scope->hasVariableType($variableName)->yes()) {
-                $anonymousFunctionFactory->uses[] = new ClosureUse(new Variable($variableName));
-            }
+            $anonymousFunctionFactory->uses[] = new ClosureUse(new Variable($variableName));
         });
     }
 }
