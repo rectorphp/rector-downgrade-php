@@ -6,6 +6,7 @@ namespace Rector\DowngradePhp80\Rector\ClassMethod;
 
 use PhpParser\Node;
 use PhpParser\Node\ClosureUse;
+use PhpParser\Node\Expr\ArrowFunction;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\ClassMethod;
@@ -78,11 +79,11 @@ CODE_SAMPLE
      */
     public function getNodeTypes(): array
     {
-        return [ClassMethod::class, Function_::class, Closure::class];
+        return [ClassMethod::class, Function_::class, Closure::class, ArrowFunction::class];
     }
 
     /**
-     * @param ClassMethod|Function_|Closure $node
+     * @param ClassMethod|Function_|Closure|ArrowFunction $node
      */
     public function refactor(Node $node): ?Node
     {
@@ -108,7 +109,7 @@ CODE_SAMPLE
         return $this->cleanTrailingComma($node, $node->uses);
     }
 
-    private function processParams(ClassMethod|Function_|Closure $node): ?Node
+    private function processParams(ClassMethod|Function_|Closure|ArrowFunction $node): ?Node
     {
         if ($node->params === []) {
             return null;
@@ -118,12 +119,12 @@ CODE_SAMPLE
     }
 
     /**
-     * @template TNode of Closure|ClassMethod|Function_
+     * @template TNode of Closure|ClassMethod|Function_|ArrowFunction
      * @param TNode $node
      * @param ClosureUse[]|Param[] $array
      * @return TNode|null
      */
-    private function cleanTrailingComma(Closure|ClassMethod|Function_ $node, array $array): Closure|ClassMethod|Function_|null
+    private function cleanTrailingComma(Closure|ClassMethod|Function_|ArrowFunction $node, array $array): Closure|ClassMethod|Function_|ArrowFunction|null
     {
         $lastPosition = array_key_last($array);
 
