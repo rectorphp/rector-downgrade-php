@@ -135,7 +135,8 @@ CODE_SAMPLE
         $variable = new Variable($this->variableNaming->createCountedValueName('streamIsatty', $scope));
         $assign = new Assign($variable, $function);
 
-        $expr->name = $variable;
+        // a new instance, the assigned one is marked as being assigned and would be left out of closure uses
+        $expr->name = new Variable($variable->name);
 
         return [new Expression($assign), $node];
     }

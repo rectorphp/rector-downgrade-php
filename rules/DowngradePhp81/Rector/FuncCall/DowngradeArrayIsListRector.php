@@ -109,7 +109,8 @@ CODE_SAMPLE
         $function = $this->createClosure();
         $expression = new Expression(new Assign($variable, $function));
 
-        $expr->name = $variable;
+        // a new instance, the assigned one is marked as being assigned and would be left out of closure uses
+        $expr->name = new Variable($variable->name);
 
         return [$expression, $node];
     }
