@@ -209,6 +209,14 @@ CODE_SAMPLE
             return $if;
         }
 
+        // evaluate the short ternary condition only once, as it can have side effects
+        if (! $ternary->if instanceof Expr && ! $ternary->cond instanceof Variable && $assign->var instanceof Variable) {
+            $assign->expr = $ternary->cond;
+            $if->cond = $this->binaryOpManipulator->inverseNode($assign->var);
+
+            return [new Expression($assign), $if];
+        }
+
         $assign->expr = $ternary->if ?? $ternary->cond;
 
         return [$if, new Expression($assign)];
@@ -312,6 +320,18 @@ CODE_SAMPLE
         }
 
         if ($return->expr instanceof Ternary) {
+            $ternary = $return->expr;
+
+            // evaluate the short ternary condition only once, as it can have side effects
+            if (! $ternary->if instanceof Expr && $ternary->else instanceof Throw_ && ! $ternary->cond instanceof Variable) {
+                $variable = $this->namedVariableFactory->createVariable('result', $return);
+                $if = new If_($this->binaryOpManipulator->inverseNode($variable), [
+                    'stmts' => [new Expression($ternary->else)],
+                ]);
+
+                return [new Expression(new Assign($variable, $ternary->cond)), $if, new Return_($variable)];
+            }
+
             $if = $this->refactorTernary($return->expr, null);
             if (! $if instanceof If_) {
                 return null;
