@@ -132,10 +132,11 @@ CODE_SAMPLE
 
         $scope = ScopeFetcher::fetch($node);
 
-        $variable = new Variable($this->variableNaming->createCountedValueName('streamIsatty', $scope));
-        $assign = new Assign($variable, $function);
+        $variableName = $this->variableNaming->createCountedValueName('streamIsatty', $scope);
+        $assign = new Assign(new Variable($variableName), $function);
 
-        $expr->name = $variable;
+        // use a new node, as the assigned variable gets attributes of an assign
+        $expr->name = new Variable($variableName);
 
         return [new Expression($assign), $node];
     }
