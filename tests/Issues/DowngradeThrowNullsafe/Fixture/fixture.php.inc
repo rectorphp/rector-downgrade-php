@@ -21,10 +21,10 @@ class Fixture
 {
     public function run($s)
     {
-        if ((($nullsafeVariable1 = \Transliterator::create('Any-Latin; Latin-ASCII')) ? $nullsafeVariable1->transliterate($s) : null) === null) {
+        $s = ($nullsafeVariable1 = \Transliterator::create('Any-Latin; Latin-ASCII')) ? $nullsafeVariable1->transliterate($s) : null;
+        if ($s === null) {
             throw new Nette\InvalidStateException('Transliterator::transliterate() failed.');
         }
-        $s = ($nullsafeVariable2 = \Transliterator::create('Any-Latin; Latin-ASCII')) ? $nullsafeVariable2->transliterate($s) : null;
     }
 }
 
