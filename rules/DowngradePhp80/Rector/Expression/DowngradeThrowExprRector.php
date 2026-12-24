@@ -522,13 +522,7 @@ CODE_SAMPLE
 
     private function isSideEffectNode(Node $node): bool
     {
-        foreach (self::SIDE_EFFECT_NODE_TYPES as $sideEffectNodeType) {
-            if ($node instanceof $sideEffectNodeType) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::SIDE_EFFECT_NODE_TYPES, fn(string $sideEffectNodeType): bool => $node instanceof $sideEffectNodeType);
     }
 
     private function isConditionallyEvaluated(Expression $expression, Coalesce $coalesce): bool
