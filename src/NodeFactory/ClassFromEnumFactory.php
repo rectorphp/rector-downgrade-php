@@ -40,6 +40,7 @@ final readonly class ClassFromEnumFactory
             $classStmts[] = new ClassConst([new Const_($stmt->name, $constValue)], Visibility::PUBLIC, [
                 'startLine' => $stmt->getStartLine(),
                 'endLine' => $stmt->getEndLine(),
+                'comments' => $stmt->getComments(),
             ]);
         }
 
@@ -51,6 +52,7 @@ final readonly class ClassFromEnumFactory
             [
                 'startLine' => $enum->getStartLine(),
                 'endLine' => $enum->getEndLine(),
+                'comments' => $enum->getComments(),
             ]
         );
 
