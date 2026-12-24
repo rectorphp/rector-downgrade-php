@@ -138,6 +138,11 @@ CODE_SAMPLE
             return true;
         }
 
+        // body assign would fail on already initialized readonly property
+        if ($param->isReadonly()) {
+            return true;
+        }
+
         $hasNew = (bool) $this->betterNodeFinder->findFirstInstanceOf($param->default, New_::class);
         if (! $hasNew) {
             return true;
