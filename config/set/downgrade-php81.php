@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\DowngradePhp74\Rector\Array_\DowngradeArraySpreadRector;
+use Rector\DowngradePhp80\Rector\Enum_\DowngradeEnumToConstantListClassRector;
 use Rector\DowngradePhp81\Rector\FuncCall\DowngradeHashAlgorithmXxHashRector;
 use Rector\DowngradePhp81\Rector\LNumber\DowngradeOctalNumberRector;
 use Rector\DowngradePhp81\Rector\MethodCall\DowngradeIsEnumRector;
@@ -37,6 +38,7 @@ return static function (RectorConfig $rectorConfig): void {
         DowngradeArraySpreadRector::class,
         DowngradeArrayIsListRector::class,
         DowngradeSetAccessibleReflectionPropertyRector::class,
+        DowngradeEnumToConstantListClassRector::class,
         DowngradeIsEnumRector::class,
         DowngradeOctalNumberRector::class,
         DowngradeHashAlgorithmXxHashRector::class,
