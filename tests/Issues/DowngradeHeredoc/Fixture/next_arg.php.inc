@@ -267,7 +267,7 @@ final class NextArg
     private $annotations;
 
     /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceAnalysis|null
+     * @var NamespaceAnalysis|null
      */
     private $namespace;
 

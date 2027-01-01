@@ -20,7 +20,7 @@ use Rector\Tests\DowngradePhp74\Rector\Property\DowngradeTypedPropertyRector\Sou
 class ClassNameNullableTypeClass
 {
     /**
-     * @var \Rector\Tests\DowngradePhp74\Rector\Property\DowngradeTypedPropertyRector\Source\AnotherClass|null
+     * @var AnotherClass|null
      */
     private $property;
 }

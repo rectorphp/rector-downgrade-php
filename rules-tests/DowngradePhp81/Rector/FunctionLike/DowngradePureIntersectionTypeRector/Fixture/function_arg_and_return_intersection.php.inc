@@ -18,8 +18,8 @@ namespace Rector\Tests\DowngradePhp81\Rector\FunctionLike\DowngradePureIntersect
 use Baz\Bar;
 
 /**
- * @param \Baz\Bar&\Qux $var
- * @return \Baz\Bar&\Qux
+ * @param Bar&\Qux $var
+ * @return Bar&\Qux
  */
 function foo($var)
 {
