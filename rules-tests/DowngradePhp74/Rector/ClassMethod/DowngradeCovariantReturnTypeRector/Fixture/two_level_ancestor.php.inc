@@ -44,13 +44,13 @@ class TwoLevelA
 
 class TwoLevelB extends TwoLevelA
 {
-    public function covariantReturnTypes(): \Rector\Tests\DowngradePhp74\Rector\ClassMethod\DowngradeCovariantReturnTypeRector\Source\TwoLevelParentType
+    public function covariantReturnTypes(): TwoLevelParentType
     { /* … */ }
 }
 
 class TwoLevelC extends TwoLevelB
 {
-    public function covariantReturnTypes(): \Rector\Tests\DowngradePhp74\Rector\ClassMethod\DowngradeCovariantReturnTypeRector\Source\TwoLevelParentType
+    public function covariantReturnTypes(): TwoLevelParentType
     { /* … */ }
 }
 

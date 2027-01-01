@@ -31,7 +31,7 @@ interface WithInterfaceA
 
 interface WithInterfaceB extends WithInterfaceA
 {
-    public function covariantReturnTypes(): \Rector\Tests\DowngradePhp74\Rector\ClassMethod\DowngradeCovariantReturnTypeRector\Source\WithInterfaceParentType;
+    public function covariantReturnTypes(): WithInterfaceParentType;
 }
 
 ?>

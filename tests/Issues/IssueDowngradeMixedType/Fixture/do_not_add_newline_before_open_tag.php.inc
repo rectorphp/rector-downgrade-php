@@ -15,11 +15,11 @@ class SkipSameLineDeclareStrictType extends \stdClass implements \ArrayAccess, \
 
 namespace Rector\Tests\Issues\IssueDowngradeMixedType\Fixture;
 
-use stdClass;
 use ArrayAccess;
 use Countable;
 use IteratorAggregate;
 use ReturnTypeWillChange;
+use stdClass;
 
 class SkipSameLineDeclareStrictType extends stdClass implements ArrayAccess, Countable, IteratorAggregate
 {
